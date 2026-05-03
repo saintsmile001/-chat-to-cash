@@ -61,6 +61,13 @@ const deliverables = [
 const dots = ref([]);
 
 onMounted(() => {
+  if (window.fbq) {
+    window.fbq('track', 'Purchase', {
+      value: 5000,
+      currency: 'NGN'
+    });
+  }
+
   dots.value = Array.from({ length: 20 }, (_, i) => ({
     id: i + 1,
     style: {

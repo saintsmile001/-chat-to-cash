@@ -381,6 +381,13 @@ const payWithPaystack = () => {
 
   loading.value = true
 
+  if (window.fbq) {
+    window.fbq('track', 'InitiateCheckout', {
+      value: 5000,
+      currency: 'NGN'
+    })
+  }
+
   const handler = window.PaystackPop.setup({
     key: publicKey,
     email: email.value,
